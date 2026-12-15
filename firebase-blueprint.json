@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "BabyQuestionnaire": {
+      "title": "BabyQuestionnaire",
+      "description": "Completed family questionnaire containing predicted baby gender, baby name, all 10 traits, wish, cover photo, and timestamps.",
+      "type": "object",
+      "properties": {
+        "partyId": {
+          "type": "string",
+          "description": "Shared family party identifier for cross-device real-time sync",
+          "enum": ["drumov_family_party_v1"],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Device or user identifier of the guest who submitted the questionnaire",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentName": {
+          "type": "string",
+          "description": "Name of the family member or guest completing the questionnaire",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "relation": {
+          "type": "string",
+          "description": "Relation to the baby",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "vignetteRelation": {
+          "type": "string",
+          "description": "Vignette relation label",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "vignetteParentName": {
+          "type": "string",
+          "description": "Vignette participant name(s)",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "vignetteSplitGenders": {
+          "type": "array",
+          "description": "Optional pair split genders [firstGender, secondGender]",
+          "maxLength": 2
+        },
+        "gender": {
+          "type": "string",
+          "description": "Baby gender prediction: girl or boy",
+          "enum": ["girl", "boy"],
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "babyName": {
+          "type": "string",
+          "description": "Chosen or guessed name for the baby",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "eyeColor": {
+          "type": "string",
+          "description": "Question 2: Baby eye color",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "hairColor": {
+          "type": "string",
+          "description": "Question 3: Baby hair color",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "noseShape": {
+          "type": "string",
+          "description": "Question 5: Main authority",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "resemblance": {
+          "type": "string",
+          "description": "Question 1: Who the baby resembles",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "gait": {
+          "type": "string",
+          "description": "Question 4: Baby nose shape",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sleepHabit": {
+          "type": "string",
+          "description": "Question 6: Who the baby pouts at",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "humor": {
+          "type": "string",
+          "description": "Question 7: Whose smile",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "appetite": {
+          "type": "string",
+          "description": "Question 8: Who spoils the baby",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "character": {
+          "type": "string",
+          "description": "Question 9: Baby temperament",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "firstWord": {
+          "type": "string",
+          "description": "Question 10: Baby first word",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "cuteTraits": {
+          "type": "array",
+          "description": "List of cute baby traits (max 8 items)",
+          "maxLength": 8
+        },
+        "familyWish": {
+          "type": "string",
+          "description": "Warm note or wish for the baby",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "guestPhotoDataUrl": {
+          "type": "string",
+          "description": "Cover snapshot data URL for vignette",
+          "minLength": 0,
+          "maxLength": 450000
+        },
+        "wishCorner": {
+          "type": "string",
+          "description": "Position of the wish card on vignette",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "hasLiveVideo": {
+          "type": "boolean",
+          "description": "Whether chunked live video exists in questionnaire_media"
+        },
+        "finalBackgroundColor": {
+          "type": "string",
+          "description": "Reveal background color: pink for girl, blue for boy",
+          "enum": ["blue", "pink"],
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "createdAtIso": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp string for UI display",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp string of latest questionnaire/video update",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the questionnaire was saved"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the questionnaire was last updated"
+        }
+      },
+      "required": [
+        "partyId",
+        "ownerId",
+        "parentName",
+        "gender",
+        "babyName",
+        "eyeColor",
+        "hairColor",
+        "noseShape",
+        "resemblance",
+        "gait",
+        "character",
+        "cuteTraits",
+        "familyWish",
+        "finalBackgroundColor",
+        "createdAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionnaireMediaChunk": {
+      "title": "QuestionnaireMediaChunk",
+      "description": "Chunked base64 Live video vignette payload for a questionnaire so each document stays well under Firestore's 1MB limit.",
+      "type": "object",
+      "properties": {
+        "partyId": {
+          "type": "string",
+          "enum": ["drumov_family_party_v1"],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "questionnaireId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "totalChunks": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "dataChunk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 380000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "partyId",
+        "questionnaireId",
+        "chunkIndex",
+        "totalChunks",
+        "dataChunk",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PartyMetaState": {
+      "title": "PartyMetaState",
+      "description": "Global party state for organizer secretGenderMode and permanently deleted questionnaire IDs.",
+      "type": "object",
+      "properties": {
+        "partyId": {
+          "type": "string",
+          "enum": ["drumov_family_party_v1"],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "secretGenderMode": {
+          "type": "string",
+          "enum": ["boy", "girl"],
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "deletedIds": {
+          "type": "array",
+          "maxLength": 1000
+        },
+        "clearedAllAtIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "organizerConfigUpdatedAtIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "partyId",
+        "secretGenderMode",
+        "deletedIds",
+        "updatedAt"
+      ]
+    },
+    "PartyDeviceState": {
+      "title": "PartyDeviceState",
+      "description": "Persistent guest device state tracking questionnaire completion, gender reveal unlock, and linked questionnaire IDs.",
+      "type": "object",
+      "properties": {
+        "partyId": {
+          "type": "string",
+          "enum": ["drumov_family_party_v1"],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "deviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hasCompletedQuestionnaire": {
+          "type": "boolean"
+        },
+        "hasLearnedGender": {
+          "type": "boolean"
+        },
+        "unlocked": {
+          "type": "boolean"
+        },
+        "participantName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "questionnaireId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "questionnaireIds": {
+          "type": "array",
+          "maxLength": 10
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "partyId",
+        "deviceId",
+        "hasCompletedQuestionnaire",
+        "hasLearnedGender",
+        "unlocked",
+        "updatedAtIso",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/questionnaires/{questionnaireId}": {
+      "schema": {
+        "$ref": "#/entities/BabyQuestionnaire"
+      },
+      "description": "Stores shared family baby gender reveal questionnaires across all guest devices."
+    },
+    "/questionnaire_media/{mediaChunkId}": {
+      "schema": {
+        "$ref": "#/entities/QuestionnaireMediaChunk"
+      },
+      "description": "Stores chunked Live video vignette data URLs for cross-device playback."
+    },
+    "/party_meta/{metaId}": {
+      "schema": {
+        "$ref": "#/entities/PartyMetaState"
+      },
+      "description": "Stores global organizer settings and permanently deleted questionnaire IDs."
+    },
+    "/party_devices/{deviceId}": {
+      "schema": {
+        "$ref": "#/entities/PartyDeviceState"
+      },
+      "description": "Stores persistent guest device completion state and linked questionnaire IDs."
+    }
+  }
+}

@@ -1,0 +1,348 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validation Blueprint for BabyQuestionnaire
+    function isValidBabyQuestionnaire(data) {
+      return data.keys().hasAll([
+        'partyId',
+        'ownerId',
+        'parentName',
+        'gender',
+        'babyName',
+        'eyeColor',
+        'hairColor',
+        'noseShape',
+        'resemblance',
+        'gait',
+        'character',
+        'cuteTraits',
+        'familyWish',
+        'finalBackgroundColor',
+        'createdAtIso',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'partyId',
+        'ownerId',
+        'parentName',
+        'relation',
+        'vignetteRelation',
+        'vignetteParentName',
+        'vignetteSplitGenders',
+        'gender',
+        'babyName',
+        'eyeColor',
+        'hairColor',
+        'noseShape',
+        'resemblance',
+        'gait',
+        'sleepHabit',
+        'humor',
+        'appetite',
+        'character',
+        'firstWord',
+        'cuteTraits',
+        'familyWish',
+        'guestPhotoDataUrl',
+        'wishCorner',
+        'hasLiveVideo',
+        'finalBackgroundColor',
+        'createdAtIso',
+        'updatedAtIso',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.partyId is string && data.partyId.size() >= 1 && data.partyId.size() <= 64 && data.partyId == 'drumov_family_party_v1' &&
+      data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.parentName is string && data.parentName.size() >= 1 && data.parentName.size() <= 120 &&
+      isOptionalString(data, 'relation', 80) &&
+      isOptionalString(data, 'vignetteRelation', 80) &&
+      isOptionalString(data, 'vignetteParentName', 120) &&
+      (!('vignetteSplitGenders' in data) || (data.vignetteSplitGenders is list && data.vignetteSplitGenders.size() <= 2 && (data.vignetteSplitGenders.size() == 0 || (data.vignetteSplitGenders[0] is string && data.vignetteSplitGenders[0].size() <= 10)))) &&
+      data.gender is string && data.gender.size() >= 3 && data.gender.size() <= 10 &&
+      (data.gender == 'girl' || data.gender == 'boy') &&
+      data.babyName is string && data.babyName.size() >= 1 && data.babyName.size() <= 120 &&
+      data.eyeColor is string && data.eyeColor.size() >= 1 && data.eyeColor.size() <= 160 &&
+      data.hairColor is string && data.hairColor.size() >= 1 && data.hairColor.size() <= 160 &&
+      data.noseShape is string && data.noseShape.size() >= 1 && data.noseShape.size() <= 160 &&
+      data.resemblance is string && data.resemblance.size() >= 1 && data.resemblance.size() <= 160 &&
+      data.gait is string && data.gait.size() >= 1 && data.gait.size() <= 160 &&
+      isOptionalString(data, 'sleepHabit', 160) &&
+      isOptionalString(data, 'humor', 160) &&
+      isOptionalString(data, 'appetite', 160) &&
+      data.character is string && data.character.size() >= 1 && data.character.size() <= 160 &&
+      isOptionalString(data, 'firstWord', 160) &&
+      data.cuteTraits is list && data.cuteTraits.size() <= 8 &&
+      (data.cuteTraits.size() == 0 || (data.cuteTraits[0] is string && data.cuteTraits[0].size() <= 100)) &&
+      data.familyWish is string && data.familyWish.size() >= 0 && data.familyWish.size() <= 400 &&
+      isOptionalString(data, 'guestPhotoDataUrl', 450000) &&
+      isOptionalString(data, 'wishCorner', 30) &&
+      (!('hasLiveVideo' in data) || data.hasLiveVideo is bool) &&
+      data.finalBackgroundColor is string && data.finalBackgroundColor.size() >= 4 && data.finalBackgroundColor.size() <= 10 &&
+      (data.finalBackgroundColor == 'blue' || data.finalBackgroundColor == 'pink') &&
+      data.createdAtIso is string && data.createdAtIso.size() >= 10 && data.createdAtIso.size() <= 40 &&
+      isOptionalString(data, 'updatedAtIso', 40) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint for QuestionnaireMediaChunk
+    function isValidMediaChunk(data) {
+      return data.keys().hasAll([
+        'partyId',
+        'questionnaireId',
+        'chunkIndex',
+        'totalChunks',
+        'dataChunk',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'partyId',
+        'questionnaireId',
+        'chunkIndex',
+        'totalChunks',
+        'dataChunk',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.partyId is string && data.partyId.size() >= 1 && data.partyId.size() <= 64 && data.partyId == 'drumov_family_party_v1' &&
+      data.questionnaireId is string && data.questionnaireId.size() >= 1 && data.questionnaireId.size() <= 128 && data.questionnaireId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 24 &&
+      data.totalChunks is int && data.totalChunks >= 1 && data.totalChunks <= 24 &&
+      data.dataChunk is string && data.dataChunk.size() >= 1 && data.dataChunk.size() <= 380000 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint for PartyMetaState
+    function isValidPartyMeta(data) {
+      return data.keys().hasAll([
+        'partyId',
+        'secretGenderMode',
+        'deletedIds',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'partyId',
+        'secretGenderMode',
+        'deletedIds',
+        'clearedAllAtIso',
+        'organizerConfigUpdatedAtIso',
+        'updatedAt'
+      ]) &&
+      data.partyId is string && data.partyId.size() >= 1 && data.partyId.size() <= 64 && data.partyId == 'drumov_family_party_v1' &&
+      data.secretGenderMode is string && data.secretGenderMode.size() >= 3 && data.secretGenderMode.size() <= 10 &&
+      (data.secretGenderMode == 'boy' || data.secretGenderMode == 'girl') &&
+      data.deletedIds is list && data.deletedIds.size() <= 1000 &&
+      (data.deletedIds.size() == 0 || (data.deletedIds[0] is string && data.deletedIds[0].size() <= 128)) &&
+      isOptionalString(data, 'clearedAllAtIso', 40) &&
+      isOptionalString(data, 'organizerConfigUpdatedAtIso', 40) &&
+      data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint for PartyDeviceState
+    function isValidPartyDevice(data) {
+      return data.keys().hasAll([
+        'partyId',
+        'deviceId',
+        'hasCompletedQuestionnaire',
+        'hasLearnedGender',
+        'unlocked',
+        'updatedAtIso',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'partyId',
+        'deviceId',
+        'hasCompletedQuestionnaire',
+        'hasLearnedGender',
+        'unlocked',
+        'participantName',
+        'relation',
+        'questionnaireId',
+        'questionnaireIds',
+        'updatedAtIso',
+        'updatedAt'
+      ]) &&
+      data.partyId is string && data.partyId.size() >= 1 && data.partyId.size() <= 64 && data.partyId == 'drumov_family_party_v1' &&
+      data.deviceId is string && data.deviceId.size() >= 1 && data.deviceId.size() <= 128 && data.deviceId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.hasCompletedQuestionnaire is bool &&
+      data.hasLearnedGender is bool &&
+      data.unlocked is bool &&
+      isOptionalString(data, 'participantName', 120) &&
+      isOptionalString(data, 'relation', 80) &&
+      isOptionalString(data, 'questionnaireId', 128) &&
+      (!('questionnaireIds' in data) || (data.questionnaireIds is list && data.questionnaireIds.size() <= 10 && (data.questionnaireIds.size() == 0 || (data.questionnaireIds[0] is string && data.questionnaireIds[0].size() <= 128)))) &&
+      data.updatedAtIso is string && data.updatedAtIso.size() >= 10 && data.updatedAtIso.size() <= 40 &&
+      data.updatedAt is timestamp;
+    }
+
+    match /questionnaires/{questionnaireId} {
+      allow get: if isValidId(questionnaireId) && (resource == null || existing().partyId == 'drumov_family_party_v1');
+      allow list: if existing().partyId == 'drumov_family_party_v1';
+
+      allow create: if isValidId(questionnaireId) &&
+        isValidBabyQuestionnaire(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(questionnaireId) &&
+        isValidBabyQuestionnaire(incoming()) &&
+        existing().partyId == 'drumov_family_party_v1' &&
+        incoming().partyId == existing().partyId &&
+        incoming().ownerId == existing().ownerId &&
+        (incoming().createdAt == existing().createdAt || incoming().createdAt == request.time) &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'parentName',
+            'relation',
+            'vignetteRelation',
+            'vignetteParentName',
+            'vignetteSplitGenders',
+            'gender',
+            'babyName',
+            'eyeColor',
+            'hairColor',
+            'noseShape',
+            'resemblance',
+            'gait',
+            'sleepHabit',
+            'humor',
+            'appetite',
+            'character',
+            'firstWord',
+            'cuteTraits',
+            'familyWish',
+            'guestPhotoDataUrl',
+            'wishCorner',
+            'hasLiveVideo',
+            'finalBackgroundColor',
+            'createdAtIso',
+            'updatedAtIso',
+            'createdAt',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(questionnaireId) &&
+        (resource == null || existing().partyId == 'drumov_family_party_v1');
+    }
+
+    match /questionnaire_media/{mediaChunkId} {
+      allow get: if isValidId(mediaChunkId) && (resource == null || existing().partyId == 'drumov_family_party_v1');
+      allow list: if existing().partyId == 'drumov_family_party_v1';
+
+      allow create: if isValidId(mediaChunkId) &&
+        isValidMediaChunk(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(mediaChunkId) &&
+        isValidMediaChunk(incoming()) &&
+        existing().partyId == 'drumov_family_party_v1' &&
+        incoming().partyId == existing().partyId &&
+        incoming().questionnaireId == existing().questionnaireId &&
+        (incoming().createdAt == existing().createdAt || incoming().createdAt == request.time) &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'chunkIndex',
+            'dataChunk',
+            'totalChunks',
+            'createdAt',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(mediaChunkId) &&
+        (resource == null || existing().partyId == 'drumov_family_party_v1');
+    }
+
+    match /party_meta/{metaId} {
+      allow get: if isValidId(metaId) && (resource == null || existing().partyId == 'drumov_family_party_v1');
+      allow list: if existing().partyId == 'drumov_family_party_v1';
+
+      allow create: if isValidId(metaId) &&
+        metaId == 'drumov_family_party_v1' &&
+        isValidPartyMeta(incoming()) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(metaId) &&
+        metaId == 'drumov_family_party_v1' &&
+        isValidPartyMeta(incoming()) &&
+        existing().partyId == 'drumov_family_party_v1' &&
+        incoming().partyId == existing().partyId &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'secretGenderMode',
+            'deletedIds',
+            'clearedAllAtIso',
+            'organizerConfigUpdatedAtIso',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if false;
+    }
+
+    match /party_devices/{deviceId} {
+      allow get: if isValidId(deviceId) && (resource == null || existing().partyId == 'drumov_family_party_v1');
+      allow list: if existing().partyId == 'drumov_family_party_v1';
+
+      allow create: if isValidId(deviceId) &&
+        isValidPartyDevice(incoming()) &&
+        incoming().deviceId == deviceId &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(deviceId) &&
+        isValidPartyDevice(incoming()) &&
+        existing().partyId == 'drumov_family_party_v1' &&
+        incoming().partyId == existing().partyId &&
+        incoming().deviceId == existing().deviceId &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'hasCompletedQuestionnaire',
+            'hasLearnedGender',
+            'unlocked',
+            'participantName',
+            'relation',
+            'questionnaireId',
+            'questionnaireIds',
+            'updatedAtIso',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(deviceId) &&
+        (resource == null || existing().partyId == 'drumov_family_party_v1');
+    }
+  }
+}

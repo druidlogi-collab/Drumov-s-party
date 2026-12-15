@@ -1,0 +1,1054 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 25rem;
+  --font-serif: "Cormorant Infant", "Fraunces", Georgia, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-wish: "Caveat", "Marck Script", "Cormorant Infant", cursive, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-handwriting: "Bad Script", "Marck Script", "Caveat", cursive, serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "JetBrains Mono", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer base {
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--font-sans);
+    background-color: #DCEFFD;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(248, 252, 255, 0.16) 0%,
+        rgba(255, 248, 252, 0.14) 50%,
+        rgba(248, 252, 255, 0.16) 100%
+      ),
+      url('/assets/clouds-mobile-tile.jpg');
+    background-repeat: repeat;
+    background-size: auto, 390px auto;
+    background-position: top center;
+    color: #4A4453;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 640px) {
+    body {
+      background-size: auto, 660px auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(248, 252, 255, 0.16) 0%,
+          rgba(255, 248, 252, 0.14) 50%,
+          rgba(248, 252, 255, 0.16) 100%
+        ),
+        url('/assets/aistudio/step_1236_media_0_ef8550a4.jpg');
+      background-repeat: no-repeat;
+      background-size: auto, cover;
+      background-position: center center;
+      background-attachment: fixed;
+    }
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  .font-wish {
+    font-family: var(--font-wish);
+  }
+
+  .font-handwriting {
+    font-family: var(--font-handwriting);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  [role="button"],
+  [role="radio"] {
+    touch-action: manipulation;
+  }
+}
+
+@keyframes ambientCloudGentleFloat {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(6px, -7px, 0);
+  }
+}
+
+.animate-ambient-cloud-float {
+  animation: ambientCloudGentleFloat 7.5s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Original cloud wallpaper with soft, authentic dynamic color tinting (Blue / Pink) in the exact same airy pastel palette */
+.nursery-cloud-neutral {
+  background-color: #DCEFFD;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(248, 252, 255, 0.16) 0%,
+      rgba(255, 248, 252, 0.14) 50%,
+      rgba(248, 252, 255, 0.16) 100%
+    ),
+    url('/assets/clouds-mobile-tile.jpg');
+  background-repeat: repeat;
+  background-size: auto, 390px auto;
+  background-position: top center;
+}
+
+.nursery-cloud-tint-blue {
+  background-color: #D8EEFD;
+  background-image:
+    linear-gradient(180deg, rgba(212, 237, 253, 0.42) 0%, rgba(238, 248, 255, 0.48) 100%),
+    url('/assets/clouds-mobile-tile.jpg');
+  background-repeat: repeat;
+  background-size: auto, 390px auto;
+  background-position: top center;
+}
+
+.nursery-cloud-tint-pink {
+  background-color: #FCE2EE;
+  background-image:
+    linear-gradient(180deg, rgba(252, 214, 230, 0.42) 0%, rgba(255, 240, 247, 0.48) 100%),
+    url('/assets/clouds-mobile-tile.jpg');
+  background-repeat: repeat;
+  background-size: auto, 390px auto;
+  background-position: top center;
+}
+
+.splash-cloud-wallpaper {
+  background-color: #CFE9FA;
+  background-image:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(235, 247, 255, 0.66) 52%,
+      rgba(255, 240, 246, 0.66) 100%
+    ),
+    url('/assets/clouds-mobile-tile.jpg');
+  background-repeat: repeat;
+  background-size: auto, 390px auto;
+  background-position: top center;
+}
+
+@media (min-width: 640px) {
+  .nursery-cloud-neutral,
+  .nursery-cloud-tint-blue,
+  .nursery-cloud-tint-pink,
+  .splash-cloud-wallpaper {
+    background-size: auto, 660px auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nursery-cloud-neutral,
+  .nursery-cloud-tint-blue,
+  .nursery-cloud-tint-pink {
+    background-size: auto, 960px auto;
+  }
+
+  .splash-cloud-wallpaper {
+    background-image:
+      radial-gradient(
+        circle at 50% 45%,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(235, 247, 255, 0.66) 52%,
+        rgba(255, 240, 246, 0.66) 100%
+      ),
+      url('/assets/aistudio/step_1236_media_0_ef8550a4.jpg');
+    background-repeat: no-repeat;
+    background-size: auto, cover;
+    background-position: center center;
+  }
+}
+
+/* Soft Pastel Stitched Cloud Card Motif in unified pearl blue-pink palette */
+.cloud-card-blue {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 251, 255, 0.97) 100%);
+  border-radius: 22px;
+  border: 2.5px solid #EBF6FF;
+  box-shadow: 0 6px 18px -5px rgba(105, 165, 210, 0.14), 0 2px 6px -2px rgba(255, 255, 255, 0.85);
+}
+
+.cloud-card-pink {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 247, 251, 0.97) 100%);
+  border-radius: 22px;
+  border: 2.5px solid #FDF0F6;
+  box-shadow: 0 6px 18px -5px rgba(215, 145, 175, 0.14), 0 2px 6px -2px rgba(255, 255, 255, 0.85);
+}
+
+.cloud-stitch-blue {
+  border: 1.5px dashed #B5DDF8;
+  border-radius: 17px;
+}
+
+.cloud-stitch-pink {
+  border: 1.5px dashed #F7C8DC;
+  border-radius: 17px;
+}
+
+/* Button styled directly after the nursery cloud wallpaper background (#D4ECFC / #FFEAF3 + cloud pattern) */
+.btn-nursery-bg {
+  background-color: #D4ECFC;
+  background-image:
+    linear-gradient(135deg, rgba(255, 234, 245, 0.66) 0%, rgba(255, 251, 254, 0.74) 48%, rgba(212, 238, 253, 0.70) 100%),
+    url('/assets/clouds-mobile-tile.jpg');
+  background-size: auto, 250px auto;
+  background-position: center;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 5px 15px -3px rgba(105, 165, 210, 0.22), inset 0 0 0 1.5px #F5A8C4;
+  color: #3F3947;
+}
+@media (min-width: 768px) {
+  .btn-nursery-bg {
+    background-size: auto, 360px auto;
+  }
+}
+.btn-nursery-bg:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px -3px rgba(215, 145, 175, 0.28), inset 0 0 0 1.5px #8ACBF4;
+}
+
+@keyframes blueRocketFlyAcross {
+  0%, 100% {
+    transform: translate(-4px, 3px) rotate(-10deg) scale(0.96);
+  }
+  25% {
+    transform: translate(4px, -4px) rotate(-4deg) scale(1.02);
+  }
+  50% {
+    transform: translate(8px, -2px) rotate(-8deg) scale(1.04);
+  }
+  75% {
+    transform: translate(2px, 2px) rotate(-12deg) scale(0.98);
+  }
+}
+
+@keyframes princessShySway {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(-1.5deg);
+  }
+  25% {
+    transform: translateX(-3px) translateY(-1.5px) rotate(1.5deg);
+  }
+  50% {
+    transform: translateX(-5px) translateY(0px) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(-2px) translateY(-1px) rotate(1deg);
+  }
+}
+
+@keyframes princessHeadShakeNo {
+  0%, 18%, 100% {
+    transform: rotate(-3deg);
+  }
+  30% {
+    transform: rotate(-11deg) translateX(-1px);
+  }
+  45% {
+    transform: rotate(7deg) translateX(1px);
+  }
+  60% {
+    transform: rotate(-10deg) translateX(-1px);
+  }
+  75% {
+    transform: rotate(6deg) translateX(0.8px);
+  }
+}
+
+@keyframes splashSparkleTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(18deg);
+  }
+}
+
+@keyframes splashMedallionShimmer {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(160%) skewX(-18deg);
+  }
+}
+
+.animate-blue-rocket-fly {
+  animation: blueRocketFlyAcross 3.8s ease-in-out infinite;
+}
+
+.animate-princess-walk {
+  animation: princessShySway 3.4s ease-in-out infinite;
+}
+
+.animate-princess-head-shake {
+  transform-origin: 32px 26px;
+  animation: princessHeadShakeNo 2.6s ease-in-out infinite;
+}
+
+@keyframes starryGentleShimmer {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(0.88) rotate(0deg);
+  }
+  28% {
+    opacity: 0.64;
+    transform: scale(0.96) rotate(4deg);
+  }
+  52% {
+    opacity: 0.94;
+    transform: scale(1.07) rotate(8deg);
+  }
+  78% {
+    opacity: 0.56;
+    transform: scale(0.94) rotate(3deg);
+  }
+}
+
+.animate-splash-twinkle {
+  animation: splashSparkleTwinkle 2.2s ease-in-out infinite;
+}
+
+.animate-starry-gentle-shimmer {
+  animation: starryGentleShimmer 5.6s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+.animate-splash-shimmer {
+  animation: splashMedallionShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes predictionBookBreathingCard {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale3d(0.994, 0.994, 1);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale3d(1.016, 1.016, 1);
+  }
+}
+
+@keyframes predictionBookAuraFade {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0) scale3d(0.985, 0.985, 1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) scale3d(1.025, 1.04, 1);
+  }
+}
+
+@keyframes predictionBookInnerGlow {
+  0%, 100% {
+    opacity: 0.05;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes predictionBookCtaPulse {
+  0%, 100% {
+    transform: scale3d(0.992, 0.992, 1);
+  }
+  50% {
+    transform: scale3d(1.018, 1.018, 1);
+  }
+}
+
+.animate-prediction-book-glow {
+  animation: predictionBookBreathingCard 2.4s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.animate-prediction-book-aura {
+  animation: predictionBookAuraFade 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.animate-prediction-book-inner-glow {
+  animation: predictionBookInnerGlow 2.4s ease-in-out infinite;
+  will-change: opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.animate-prediction-book-cta-pulse {
+  animation: predictionBookCtaPulse 2.4s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Simultaneous overlapping page-stack transition (zero blank frame, zero layout height jump, zero mount lag) */
+.page-stack-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  position: relative;
+}
+
+.page-stack-pane {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  contain: layout paint style;
+}
+
+.page-stack-pane-hidden {
+  display: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.page-stack-pane-exit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.page-stack-pane-exit * {
+  animation-play-state: paused !important;
+}
+
+.page-stack-pane-enter {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes pageCrossEnterForward {
+  0% {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageCrossEnterBackward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageCrossExitToLeft {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+}
+
+@keyframes pageCrossExitToRight {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+}
+
+@keyframes wizardStageFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes questionStepSlideNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes questionStepSlidePrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portraitSlideFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale3d(0.986, 0.986, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes cabinetFilterSoftFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalBackdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardSoftEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale3d(0.984, 0.984, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes revealSplashStageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale3d(0.98, 0.98, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes countdownDigitSmoothPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale3d(0.86, 0.86, 1);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1.035, 1.035, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.page-section-enter-right {
+  animation: pageCrossEnterForward 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.page-section-enter-left {
+  animation: pageCrossEnterBackward 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.page-section-exit-left {
+  animation: pageCrossExitToLeft 360ms cubic-bezier(0.37, 0, 0.63, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.page-section-exit-right {
+  animation: pageCrossExitToRight 360ms cubic-bezier(0.37, 0, 0.63, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.wizard-stage-animate {
+  animation: wizardStageFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.question-step-animate-next {
+  animation: questionStepSlideNext 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.question-step-animate-prev {
+  animation: questionStepSlidePrev 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.portrait-slide-animate {
+  animation: portraitSlideFade 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.cabinet-filter-animate {
+  animation: cabinetFilterSoftFade 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropFadeIn 420ms cubic-bezier(0.37, 0, 0.63, 1) both;
+  will-change: opacity;
+}
+
+.modal-card-enter {
+  animation: modalCardSoftEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.reveal-splash-stage-enter {
+  animation: revealSplashStageEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.countdown-digit-pop {
+  animation: countdownDigitSmoothPop 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-section-enter-right,
+  .page-section-enter-left,
+  .page-section-exit-left,
+  .page-section-exit-right,
+  .wizard-stage-animate,
+  .question-step-animate-next,
+  .question-step-animate-prev,
+  .portrait-slide-animate,
+  .cabinet-filter-animate,
+  .modal-backdrop-enter,
+  .modal-card-enter,
+  .reveal-splash-stage-enter,
+  .countdown-digit-pop,
+  .snap-cloud-dissolve-out,
+  .starry-sky-bloom-in,
+  .video-stage-smooth-in {
+    animation-duration: 90ms !important;
+    animation-delay: 0ms !important;
+    transform: none !important;
+  }
+}
+
+@keyframes snapCloudDissolveOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.snap-cloud-dissolve-out {
+  animation: snapCloudDissolveOut 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes starrySkyBloomIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.988, 0.988, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.starry-sky-bloom-in {
+  animation: starrySkyBloomIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes videoStageSmoothDissolveIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale3d(0.975, 0.975, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes revealFinalSmoothEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.978, 0.978, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.video-stage-smooth-in {
+  animation: videoStageSmoothDissolveIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.reveal-final-smooth-entrance {
+  animation: revealFinalSmoothEntrance 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Corner-to-corner multi-directional rocket flight along the pure black edges around the video:
+   flies out of one corner and enters from another corner in different directions */
+@keyframes videoBlackEdgeRocketCornerFlight {
+  /* Leg 1: Top-Left corner -> flies right across top black margin -> exits Top-Right corner */
+  0% {
+    opacity: 0;
+    transform: translate3d(-12vw, 3.5vh, 0) scaleX(1) rotate(2deg);
+  }
+  3% {
+    opacity: 1;
+    transform: translate3d(2vw, 4vh, 0) scaleX(1) rotate(2deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(82vw, 4.5vh, 0) scaleX(1) rotate(2deg);
+  }
+  24.8% {
+    opacity: 0;
+    transform: translate3d(102vw, 5vh, 0) scaleX(1) rotate(2deg);
+  }
+
+  /* Leg 2: Enters Bottom-Right corner -> flies left across bottom black margin -> exits Bottom-Left corner */
+  25.2% {
+    opacity: 0;
+    transform: translate3d(102vw, 88vh, 0) scaleX(-1) rotate(-2deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(82vw, 87.5vh, 0) scaleX(-1) rotate(-2deg);
+  }
+  47% {
+    opacity: 1;
+    transform: translate3d(3vw, 87vh, 0) scaleX(-1) rotate(-2deg);
+  }
+  49.8% {
+    opacity: 0;
+    transform: translate3d(-16vw, 86.5vh, 0) scaleX(-1) rotate(-2deg);
+  }
+
+  /* Leg 3: Enters Bottom-Left corner -> flies up along left black margin -> exits Top-Left corner */
+  50.2% {
+    opacity: 0;
+    transform: translate3d(0vw, 96vh, 0) scaleX(1) rotate(-80deg);
+  }
+  53% {
+    opacity: 1;
+    transform: translate3d(1vw, 82vh, 0) scaleX(1) rotate(-80deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(2vw, 10vh, 0) scaleX(1) rotate(-80deg);
+  }
+  74.8% {
+    opacity: 0;
+    transform: translate3d(2.5vw, -12vh, 0) scaleX(1) rotate(-80deg);
+  }
+
+  /* Leg 4: Enters Top-Right corner -> flies down along right black margin -> exits Bottom-Right corner */
+  75.2% {
+    opacity: 0;
+    transform: translate3d(81vw, -12vh, 0) scaleX(1) rotate(80deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(81.5vw, 10vh, 0) scaleX(1) rotate(80deg);
+  }
+  97% {
+    opacity: 1;
+    transform: translate3d(82vw, 82vh, 0) scaleX(1) rotate(80deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(82.5vw, 98vh, 0) scaleX(1) rotate(80deg);
+  }
+}
+
+.animate-video-rocket-corners {
+  animation: videoBlackEdgeRocketCornerFlight 16s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Princess walking around the black background edges in different directions (left, right, up, down) */
+@keyframes videoBlackEdgePrincessWalkAround {
+  0% {
+    transform: translate3d(78vw, 87vh, 0) scaleX(1);
+  }
+  22% {
+    transform: translate3d(3vw, 87.5vh, 0) scaleX(1);
+  }
+  24% {
+    transform: translate3d(3vw, 87.5vh, 0) scaleX(-1);
+  }
+  38% {
+    transform: translate3d(1.5vw, 56vh, 0) scaleX(-1);
+  }
+  40% {
+    transform: translate3d(1.5vw, 56vh, 0) scaleX(1);
+  }
+  52% {
+    transform: translate3d(3vw, 87.5vh, 0) scaleX(-1);
+  }
+  74% {
+    transform: translate3d(80vw, 87vh, 0) scaleX(-1);
+  }
+  86% {
+    transform: translate3d(82vw, 56vh, 0) scaleX(1);
+  }
+  100% {
+    transform: translate3d(78vw, 87vh, 0) scaleX(1);
+  }
+}
+
+.animate-video-princess-roam {
+  animation: videoBlackEdgePrincessWalkAround 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes musicButtonBluePinkShimmer {
+  0%, 100% {
+    background-position: 0% 25%;
+    border-color: #B4DCF9;
+    color: #5D8FB8;
+    box-shadow:
+      0 2px 8px rgba(145, 198, 238, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  50% {
+    background-position: 100% 75%;
+    border-color: #F6C5D7;
+    color: #C47A96;
+    box-shadow:
+      0 2px 8px rgba(242, 168, 196, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+.btn-music-blue-pink-shimmer {
+  background-image: linear-gradient(
+    135deg,
+    #E6F4FE 0%,
+    #F2F9FF 28%,
+    #F9F0FA 52%,
+    #FFEBF3 76%,
+    #FFE3EE 100%
+  );
+  background-size: 220% 220%;
+  animation: musicButtonBluePinkShimmer 6s ease-in-out infinite;
+}
+
+.btn-music-blue-pink-shimmer--playing {
+  background-image: linear-gradient(
+    135deg,
+    #DCF0FE 0%,
+    #ECF7FF 26%,
+    #F7ECFA 52%,
+    #FFE5F0 76%,
+    #FFDCEB 100%
+  );
+  background-size: 220% 220%;
+  animation: musicButtonBluePinkShimmer 4.8s ease-in-out infinite;
+}
+
+@keyframes filterAllCenterShimmer {
+  0%, 100% {
+    background-position: 100% 50%, 0% 50%;
+    border-color: #F4A9C7;
+  }
+  50% {
+    background-position: 0% 50%, 0% 50%;
+    border-color: #96CEF5;
+  }
+}
+
+.btn-filter-all-pink-blue {
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 28%,
+      rgba(255, 255, 255, 0.85) 50%,
+      rgba(255, 255, 255, 0) 72%
+    ),
+    linear-gradient(
+      90deg,
+      #FFE2EF 0%,
+      #FFF0F7 28%,
+      #F7F0FC 50%,
+      #EDF7FF 72%,
+      #DBF0FE 100%
+    );
+  background-size: 220% 100%, 100% 100%;
+  animation: filterAllCenterShimmer 4.6s ease-in-out infinite;
+  box-shadow:
+    0 2px 10px rgba(190, 175, 222, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-filter-all-pink-blue-soft {
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    linear-gradient(
+      90deg,
+      #FFF1F7 0%,
+      #FFF8FB 32%,
+      #FAF7FD 50%,
+      #F5FAFF 68%,
+      #EDF7FE 100%
+    );
+  background-size: 220% 100%, 100% 100%;
+  animation: filterAllCenterShimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes pinkBlueFrameShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+    box-shadow:
+      0 2px 10px rgba(244, 151, 182, 0.22),
+      0 1px 4px rgba(124, 198, 242, 0.16);
+  }
+  50% {
+    background-position: 100% 50%;
+    box-shadow:
+      0 2px 10px rgba(124, 198, 242, 0.24),
+      0 1px 4px rgba(244, 151, 182, 0.16);
+  }
+}
+
+@keyframes pinkBlueCloudInnerShimmer {
+  0%, 100% {
+    background-position: 100% 50%, 0% 50%;
+    border-color: #F3B8CE;
+  }
+  50% {
+    background-position: 0% 50%, 100% 50%;
+    border-color: #96CCF2;
+  }
+}
+
+.btn-white-pink-blue-shimmer-frame {
+  background-image: linear-gradient(
+    90deg,
+    #F3AFC8 0%,
+    #FAD2E2 20%,
+    #9AD0F5 44%,
+    #7FC0EC 62%,
+    #F3AFC8 84%,
+    #9AD0F5 100%
+  );
+  background-size: 260% 100%;
+  animation: pinkBlueFrameShimmer 5s ease-in-out infinite;
+}
+
+.btn-white-pink-blue-shimmer-inner {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 32%,
+      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0) 68%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 240, 247, 0.55) 0%,
+      rgba(255, 255, 255, 0.96) 24%,
+      rgba(255, 255, 255, 0.98) 50%,
+      rgba(255, 255, 255, 0.96) 76%,
+      rgba(235, 247, 255, 0.58) 100%
+    );
+  background-repeat: no-repeat;
+  background-size: 220% 100%, 100% 100%;
+  background-position: 100% 50%, 0% 50%;
+  border: 1.5px dashed #F3B8CE;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 14px rgba(215, 238, 254, 0.28);
+  animation: pinkBlueCloudInnerShimmer 5.6s ease-in-out infinite;
+}
+
+/* Accelerate long Prediction Book scrolling with automatic offscreen layout/paint containment */
+.prediction-book-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+  contain: layout style;
+}
